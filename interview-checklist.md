@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. My project has chatpage which is the user interface for chatting , the server which takes the request to gemini and fetches the ans from it. Next we have the handler which handles the errors occured
 2.
 3.
-4.
-5.
+4.When the number of requests exceeds 3, the system starts a waiting timer to prevent bottle neck. Also when wifi is turned off, or the model limits u, a error message is generated.      
+5.The data which is in the .env file, which are the keys do not go in the model as they are confidential.
 6.
-7.
-8.
+7. Each request costs u around a 100 tokens for gemini.
+8.In module one i have built the gemini function call using the gemini api key
