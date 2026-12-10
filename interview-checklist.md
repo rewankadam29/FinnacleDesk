@@ -35,18 +35,18 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. My project has chatpage which is the user interface for chatting , the server which takes the request to gemini and fetches the ans from it. Next we have the handler which handles the errors occured.In Module 3a, we introduced an MCP server which connects the chatbot to external tools. The mcp_runtime.py file handles the communication between the chatbot and the MCP server
+1. My project has chatpage which is the user interface for chatting , the server which takes the request to gemini and fetches the ans from it. Next we have the handler which handles the errors occured.In Module 3a, we introduced an MCP server which connects the chatbot to external tools. The mcp_runtime.py file handles the communication between the chatbot and the MCP server.In Module 3b, I built an agent using LangGraph, which allows Gemini to select and call the required MCP tool.
 
 2.
 
-3.The agent is not allowed to access expense claims of other employees. This is enforced by the get_my_expense_claims() tool, which takes the employee ID from the system metadata rather than from the AI model or the user's message.
+3.The agent is not allowed to access expense claims of other employees. This is enforced by the get_my_expense_claims() tool, which takes the employee ID from the system metadata rather than from the AI model or the user's message.The guard.py prevents requests for other employees' claims before any AI call. The agent is also limited to 4 AI calls per request.
 
 4.When the number of requests exceeds 3, the system starts a waiting timer to prevent bottle neck. Also when wifi is turned off, or the model limits u, a error message is generated. 
 
 5.The data which is in the .env file, which are the keys do not go in the model as they are confidential.Only the expense claims belonging to the employee who is asking can be returned by the tool. The employee ID is obtained from trusted system metadata to prevent unauthorised access to other employees' data.
 
-6.
+6.LangGraph uses a graph of nodes and edges to control the flow between the AI model and tools. The guard uses pattern matching to detect other employee IDs.
 
-7. Each request costs u around a 100 tokens for gemini.
+7. Each request costs u around a 100 tokens for gemini.A request involving a tool normally requires 2 or 3 AI calls, increasing the cost and response time.
 
-8.In module one i have built the gemini function call using the gemini api key.In Module 3a, I have built the expense claims tool in finnacle_mcp_server/server.py, which filters the employee's claims from a CSV file and returns them in JSON format, sorted by expense date.
+8.In module one i have built the gemini function call using the gemini api key.In Module 3a, I have built the expense claims tool in finnacle_mcp_server/server.py, which filters the employee's claims from a CSV file and returns them in JSON format, sorted by expense date.In Module 3b, I built the guard and agent in guard.py and agent.py, enabling automatic tool selection and enforcing security restrictions.
