@@ -39,14 +39,14 @@ For each question, write two or three sentences in your own words, with one real
 
 2.
 
-3.The agent is not allowed to access expense claims of other employees. This is enforced by the get_my_expense_claims() tool, which takes the employee ID from the system metadata rather than from the AI model or the user's message.The guard.py prevents requests for other employees' claims before any AI call. The agent is also limited to 4 AI calls per request.
+3.The agent is not allowed to access expense claims of other employees. This is enforced by the get_my_expense_claims() tool, which takes the employee ID from the system metadata rather than from the AI model or the user's message.The guard.py prevents requests for other employees' claims before any AI call. The agent is also limited to 4 AI calls per request.Gemini is only responsible for reading the receipt, not approving claims. The decision is made by decide_claim() in Python using three predefined finance rules.
 
 4.When the number of requests exceeds 3, the system starts a waiting timer to prevent bottle neck. Also when wifi is turned off, or the model limits u, a error message is generated. 
 
 5.The data which is in the .env file, which are the keys do not go in the model as they are confidential.Only the expense claims belonging to the employee who is asking can be returned by the tool. The employee ID is obtained from trusted system metadata to prevent unauthorised access to other employees' data.
 
-6.LangGraph uses a graph of nodes and edges to control the flow between the AI model and tools. The guard uses pattern matching to detect other employee IDs.
+6.LangGraph uses a graph of nodes and edges to control the flow between the AI model and tools. The guard uses pattern matching to detect other employee IDs.A decision table is used to check finance rules. A set of (vendor, date) pairs is used to detect duplicate claims efficiently with O(1) average lookup time.
 
-7. Each request costs u around a 100 tokens for gemini.A request involving a tool normally requires 2 or 3 AI calls, increasing the cost and response time.
+7. Each request costs u around a 100 tokens for gemini.A request involving a tool normally requires 2 or 3 AI calls, increasing the cost and response time.Python makes the claim decision without additional AI calls, reducing token usage, cost and response time.
 
-8.In module one i have built the gemini function call using the gemini api key.In Module 3a, I have built the expense claims tool in finnacle_mcp_server/server.py, which filters the employee's claims from a CSV file and returns them in JSON format, sorted by expense date.In Module 3b, I built the guard and agent in guard.py and agent.py, enabling automatic tool selection and enforcing security restrictions.
+8.In module one i have built the gemini function call using the gemini api key.In Module 3a, I have built the expense claims tool in finnacle_mcp_server/server.py, which filters the employee's claims from a CSV file and returns them in JSON format, sorted by expense date.In Module 3b, I built the guard and agent in guard.py and agent.py, enabling automatic tool selection and enforcing security restrictions.In Module 4, I built decide_claim() in claim_rules.py, which checks meal limits, the 30-day submission deadline and duplicate claims before deciding their status.
