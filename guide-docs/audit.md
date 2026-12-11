@@ -109,3 +109,9 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 5: the manager decides\"."
 **Done:** Implemented all four functions in links.py: sign() (1 line), make_token() (3 lines), check_token() (50 lines), and record_decision() (3 lines). All tests pass: Module 5 tests (9 passed), all tests (59 passed), check.py (9/9 checks passed). Integration test successful: filed claim EXP-0036, listed approval links, recorded decision "approved", second click showed "already recorded".
 **Decision:** Code implementation complete and verified. Proceeding to Finish stage: updating audit and guide-state, then staging files and checking for keys.
+
+
+## Finish (Deploy) - Complete, 2026-12-11T06:02:10Z
+**Student said:** (commit request fulfilled)
+**Done:** Updated guide-state.md and audit.md. Staged all files with `git add -A`. Key check on staged files (`git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_"`) found no keys (exit code 1, no matches). Staged files: links.py and 6 guide-docs files. Committed with message "Module 5: the manager decides" (commit e530de6, 7 files changed, 485 insertions). Working tree clean.
+**Decision:** Module 5 complete. The four functions in links.py are implemented and tested. Manager approval links are signed with HMAC-SHA256, preventing forgery. First-click-wins is enforced by a guarded UPDATE with no race conditions.

@@ -1,6 +1,6 @@
 # Module 5: Guide State
 
-**Current stage:** Finish (Deploy) - staging and committing
+**Current stage:** Complete
 
 **Stages completed:**
 - Start
@@ -8,5 +8,6 @@
 - Execution plan (approved)
 - Code generation plan (approved)
 - Code and test run (complete, all tests pass)
+- Finish (committed: e530de6)
 
-**Next stage:** Module complete after commit
+**Module 5 complete.** All four functions in links.py are implemented and working.
